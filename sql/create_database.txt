@@ -1,0 +1,47 @@
+# Check PostgreSQL version
+psql --version
+
+# Check if PostgreSQL service is running
+sudo systemctl status postgresql
+
+# If it's not running, start it:
+sudo systemctl start postgresql
+
+# Enable it to start on boot:
+sudo systemctl enable postgresql
+
+
+# Switch to postgres user
+sudo -i -u postgres
+
+# Now you're logged in as postgres user
+# Access PostgreSQL shell
+psql
+```
+
+You should see:
+```
+postgres=#
+
+
+
+-- Create the database
+CREATE DATABASE weather_db;
+
+-- Create a dedicated user for our project
+CREATE USER weather_user WITH PASSWORD 'weather_pass_2024';
+
+-- Grant all privileges on the database to our user
+GRANT ALL PRIVILEGES ON DATABASE weather_db TO weather_user;
+
+-- Connect to the new database
+\c weather_db
+
+-- Grant schema privileges (important for tables)
+GRANT ALL ON SCHEMA public TO weather_user;
+
+-- List all databases to verify (optional)
+\l
+
+-- Exit psql
+\q
